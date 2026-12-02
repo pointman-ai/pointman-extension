@@ -1,2 +1,2 @@
-core: pointman-ai/pointman ext198-wip
+core: pointman-ai/pointman 53ccf93b81dead0fb39968eaca8623036614f78f
 from: src/pointman/descriptors.pb, closure of pointman/extension/v1/protocol.proto
