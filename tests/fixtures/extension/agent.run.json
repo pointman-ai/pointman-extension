@@ -1,0 +1,19 @@
+{
+  "method": "agent.run",
+  "params": {
+    "agent": {
+      "id": "mem_412",
+      "name": "loupe"
+    },
+    "sessionId": "6f1c2a9e-0b7d-4d0e-9a51-3c2b8f7e1d40",
+    "run": {
+      "id": "run_6296"
+    },
+    "channel": {
+      "id": "ch_2800"
+    },
+    "state": "STATE_WORKING",
+    "activity": "Editing node/src/traces.rs",
+    "steps": 12
+  }
+}
