@@ -179,6 +179,22 @@ fn panes_that_dont_open() {
 }
 
 #[test]
+fn a_page_pane_sends_its_page_messages() {
+    let node = panes();
+    let page = node.open_pane("page", Value::Null).unwrap();
+    page.input_json(tap("ready")).unwrap();
+    page.wait(WAIT, |v| v.frames().iter().any(|(m, _)| m == "pane.message")).unwrap();
+    assert_eq!(
+        page.frames().pop().unwrap(),
+        (
+            "pane.message".to_string(),
+            json!({"pane": {"id": page.id()}, "data": {"type": "scene", "elements": [{"id": "r1", "x": 1.5}]}})
+        )
+    );
+    assert!(page.problems().is_empty(), "{:?}", page.problems());
+}
+
+#[test]
 fn the_stand_in_says_what_the_node_would_refuse() {
     let node = panes();
     let view = node.open_pane("counter", Value::Null).unwrap();
