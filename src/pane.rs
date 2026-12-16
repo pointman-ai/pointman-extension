@@ -52,8 +52,8 @@ use crate::protocol::{
     pane_audio_request::Sound,
     pane_open_response::{First, Page, Video},
     PaneAudioRequest, PaneCloseRequest, PaneClosedRequest, PaneContextRequest, PaneControlRequest, PaneControlResponse,
-    PaneEditRequest, PaneFrameRequest, PaneInputRequest, PaneInputResponse, PaneOpenRequest, PaneOpenResponse,
-    PaneSetRequest, PaneTitleRequest, PaneViewer, PaneViewersRequest,
+    PaneEditRequest, PaneFrameRequest, PaneInputRequest, PaneInputResponse, PaneMessageRequest, PaneOpenRequest,
+    PaneOpenResponse, PaneSetRequest, PaneTitleRequest, PaneViewer, PaneViewersRequest,
 };
 use crate::v1::{Block, PaneContent, PaneContext, PaneEdit, PaneFormat, PaneInput, PaneRef};
 use crate::{
@@ -330,6 +330,16 @@ impl Pane {
 
     pub fn set_title(&self, title: &str) {
         self.notify(&PaneTitleRequest { pane: self.pane_ref(), title: title.to_string(), ..Default::default() });
+    }
+
+    /// Data (any JSON, at most 900 KiB) for a `page` pane's page, which gets it as
+    /// `window.addEventListener("pointman", e => e.detail)`. The node drops one for any other pane.
+    pub fn message(&self, data: &Value) {
+        self.notify(&PaneMessageRequest {
+            pane: self.pane_ref(),
+            data: convert::to_proto(data).into(),
+            ..Default::default()
+        });
     }
 
     /// Close it from the extension's side: what it showed is gone, say.

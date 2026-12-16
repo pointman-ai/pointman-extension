@@ -1,0 +1,18 @@
+{
+  "method": "pane.message",
+  "params": {
+    "pane": {
+      "id": "pane_12"
+    },
+    "data": {
+      "type": "add",
+      "elements": [
+        {
+          "id": "r1",
+          "type": "rectangle",
+          "x": 10.5
+        }
+      ]
+    }
+  }
+}

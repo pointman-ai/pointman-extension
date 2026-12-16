@@ -178,7 +178,13 @@ fn main() -> anyhow::Result<()> {
         Ok(PaneOpenResponse::blocks(vec![stat("ticks", "Ticks", 0, Tone::TONE_UNSPECIFIED), log("log", 0)]))
     });
 
-    ext.pane("page", |_pane: &Pane| Ok(PaneOpenResponse::page("pages/index.html").titled("A page")));
+    ext.pane("page", |pane: &Pane| {
+        // the page's postMessage: answered with data for it
+        pane.on_input(|pane: &Pane, _event: &PaneInput| {
+            pane.message(&json!({"type": "scene", "elements": [{"id": "r1", "x": 1.5}]}))
+        });
+        Ok(PaneOpenResponse::page("pages/index.html").titled("A page"))
+    });
 
     ext.run()
 }
