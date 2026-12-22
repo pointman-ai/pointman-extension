@@ -1,0 +1,49 @@
+{
+  "method": "board.update",
+  "params": {
+    "post": {
+      "id": "post_19455"
+    },
+    "text": "Messages from Launch plan: 2",
+    "blocks": [
+      {
+        "name": "messages",
+        "list": {
+          "style": "STYLE_ROWS",
+          "items": [
+            {
+              "id": "49a23c7f",
+              "title": "Can the hero image be wider?",
+              "subtitle": "Comment on the page",
+              "who": {
+                "id": "mem_12"
+              },
+              "at": "2026-12-22T04:50:00Z",
+              "link": "pointman://channel/ch_13661?post=post_19460"
+            },
+            {
+              "id": "14ceef29",
+              "title": "Swap the two charts",
+              "subtitle": "Session tab",
+              "who": {
+                "id": "mem_12"
+              },
+              "at": "2026-12-22T04:41:00Z",
+              "link": "pointman://channel/ch_13661?post=post_19456"
+            }
+          ],
+          "limit": 3,
+          "page": 10
+        }
+      }
+    ],
+    "links": [
+      "https://spacesheep.dev/space/4012a3ee-1a54-4246-a3e5-bcf54ed45df5"
+    ]
+  },
+  "result": {
+    "post": {
+      "id": "post_19455"
+    }
+  }
+}

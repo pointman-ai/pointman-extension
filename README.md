@@ -20,7 +20,7 @@ method's params and result are that method's messages, in protobuf's standard JS
 
 - A method's name is its rpc's: `PaneOpen` is `pane.open`, `CredentialsSignIn` is `credentials.sign_in`. An rpc that
   returns `Empty` is a notification (`Notification`); the rest are requests (`Request`, with their `Response`).
-  `pointman_extension::METHODS` lists all 64.
+  `pointman_extension::METHODS` lists all 65.
 - Lists stay open: an unknown method, field or enum value is skipped, never refused. A request for a method the SDK
   doesn't know is answered with an error; a notification is dropped.
 - An extension's own data (its settings, a command's params and result, its events, a board's items) is free-form in
@@ -58,6 +58,8 @@ fn main() -> anyhow::Result<()> {
     let names = h.secrets("rota.")?; // SecretListRequest; waits up to 30 s
     let token = h.secret("rota.work")?; // SecretGetRequest
     // any request to the node by its message: h.request(&BoardPostRequest { .. })? -> BoardPostResponse
+    // and the post edited in place, words and blocks replaced, waking nobody (node 0.6.6):
+    // h.request(&BoardUpdateRequest { post, text, blocks, .. })? -> BoardUpdateResponse
     // its error is a HostError: the node's reason, and core's code when it gave one (e.downcast_ref::<HostError>())
     // any notification: h.notify(&PaneTitleRequest { .. })
     let (settings, node) = (h.settings(), h.node()); // node: the InitializeRequest (node, machine, work_dir, state_dir, roots)
