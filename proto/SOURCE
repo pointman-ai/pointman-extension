@@ -1,2 +1,2 @@
-core: pointman-ai/pointman ec9c9fa84455d9b6611ae5ae7ad8693729fb5502
+core: pointman-ai/pointman 463568ac7
 from: src/pointman/descriptors.pb, closure of pointman/extension/v1/protocol.proto
